@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: demo
+
+app:
+  fb:
+    api-version: "v21.0"
+    fetch-interval-seconds: ${FB_FETCH_INTERVAL:60}
+    pages:
+      - page-id: ${FB_PAGE_ID:681857498348124}
+        access-token: "EAARhaOOGxrUBPf1UZC5CL9WBQftJaviE46alhnfn1Xgzxu1Lwm5APN2n9zyo9CgJ67b9WKkZBnT1mHi2ZCqXyEHiL29Xqfu9ZAjQwzJCZA4D3e54EdGDX6iI5c8DZAGaI4B5hiBKw86XZBOz6cNc8DkdLOZCkgDRiZCzE8zsLGi80ifzJ1FAX4BYVxbRJMQV4atCwC2as"
+        sheet-range: "Page1!A:J"
+      - page-id: ${FB_PAGE_ID_2:731573263381957}
+        access-token: "EAAVUZCyvyxz0BPWTp0mbZADaYImDSPnVVj5h8LoNZA7hPLWKpZBHQ8Y1pvJUkJjcmaszF47DNqC2QcxTtrP7EQ1Ri2Q4WK80PmZB9SboIjA6bFON2vZCeN8xy4KJ8cpYFZAvx8YuoTSZBJF7CmiNGZAajK5ZC1uZAUNELFhehX5xV6NFGAvN1Fzp3V2pUavL2maZBDUR9MHK"
+        sheet-range: "Page2!A:J"
+
+google:
+  sheetId: ${GOOGLE_SHEET_ID:100_ZZcX6KPZoZ_d5HhW2QRrkLZj_S0kVHnPIBzl5UKI}
+  range: ${GOOGLE_SHEET_RANGE:Sheet1!A:J}
