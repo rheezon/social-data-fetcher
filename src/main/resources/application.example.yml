@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: demo
+
+app:
+  fb:
+    api-version: "v21.0"
+    fetch-interval-seconds: ${FB_FETCH_INTERVAL:60}
+    pages:
+      - page-id: ${FB_PAGE_ID:}
+        access-token: ""
+        sheet-range: "Page1!A:J"
+      - page-id: ${FB_PAGE_ID_2:}
+        access-token: ""
+        sheet-range: "Page2!A:J"
+
+google:
+  sheetId: ${GOOGLE_SHEET_ID:}
+  range: ${GOOGLE_SHEET_RANGE:Sheet1!A:J}
