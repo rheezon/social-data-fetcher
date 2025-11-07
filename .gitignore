@@ -45,3 +45,8 @@ service-account-key.json
 
 # Ignore the actual config file in the root, only commit the example
 application.yml
+
+# Ignore actual secret key files
+service-account-key.json
+service-account-key.*
+!service-account-key.example.json
