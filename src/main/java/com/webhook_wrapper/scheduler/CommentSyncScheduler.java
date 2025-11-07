@@ -45,8 +45,9 @@ public class CommentSyncScheduler {
     private void processPage(AppProperties.Page page, long syncStartTime) {
         long lastFetchTimestamp = timestampTracker.getLastFetchTimestamp();
         System.out.println("Last fetch timestamp: " + lastFetchTimestamp);
+        System.out.println("Fetching comments for page " + page.getPageId() + " with limit " + page.getLimit());
 
-        Map<String, Object> response = fbClient.fetchPostsAndComments(page.getPageId(), page.getAccessToken(), lastFetchTimestamp);
+        Map<String, Object> response = fbClient.fetchPostsAndComments(page.getPageId(), page.getAccessToken(), lastFetchTimestamp, page.getLimit());
         // System.out.println("Response: " + response);
         List<Map<String, Object>> posts = (List<Map<String, Object>>) response.get("data");
 

@@ -40,15 +40,15 @@ public class FacebookClient {
     }
 
     public Map<String, Object> fetchPostsAndComments() {
-        return fetchPostsAndComments(null);
+        return fetchPostsAndComments(null, 100);
     }
     
-    public Map<String, Object> fetchPostsAndComments(Long sinceTimestamp) {
+    public Map<String, Object> fetchPostsAndComments(Long sinceTimestamp, int limit) {
         AppProperties.Page firstPage = appProperties.getFb().getPages().get(0);
-        return fetchPostsAndComments(firstPage.getPageId(), firstPage.getAccessToken(), sinceTimestamp);
+        return fetchPostsAndComments(firstPage.getPageId(), firstPage.getAccessToken(), sinceTimestamp, limit);
     }
     
-    public Map<String, Object> fetchPostsAndComments(String pageId, String accessToken, Long sinceTimestamp) {
+    public Map<String, Object> fetchPostsAndComments(String pageId, String accessToken, Long sinceTimestamp, int limit) {
         System.out.println("Fetching all posts with comments from Facebook API for page: " + pageId);
 
         Map<String, Object> postsResponse = fetchAllPosts(pageId, accessToken);
@@ -72,7 +72,7 @@ public class FacebookClient {
                 String postId = (String) post.get("id");
                 if (postId == null) continue;
 
-                List<Map<String, Object>> comments = fetchCommentsForPost(postId, accessToken, since);
+                List<Map<String, Object>> comments = fetchCommentsForPost(postId, accessToken, since, limit);
                 
                 Map<String, Object> commentsWrapper = new HashMap<>();
                 commentsWrapper.put("data", comments);
@@ -115,7 +115,7 @@ public class FacebookClient {
     /**
      * Step 2: Fetch comments for a specific post (this method will be called n times)
      */
-    private List<Map<String, Object>> fetchCommentsForPost(String postId, String accessToken, long sinceTimestamp) {
+    private List<Map<String, Object>> fetchCommentsForPost(String postId, String accessToken, long sinceTimestamp, int limit) {
         String urlString = "https://graph.facebook.com/" + appProperties.getFb().getApiVersion() + "/" + 
                           postId + "/comments" +
                           "?fields=id,message,from,created_time";
@@ -124,7 +124,7 @@ public class FacebookClient {
             urlString += "&since=" + sinceTimestamp;
         }
         
-        urlString += "&limit=100&access_token=" + accessToken;
+        urlString += "&limit=" + limit + "&access_token=" + accessToken;
 
         try {
             URI commentsUri = URI.create(urlString);

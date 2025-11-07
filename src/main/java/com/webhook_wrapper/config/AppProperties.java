@@ -38,6 +38,7 @@ public class AppProperties {
         private String pageId;
         private String accessToken;
         private String sheetRange;
+        private int limit = 100;
 
         public String getPageId() {
             return pageId;
@@ -56,6 +57,12 @@ public class AppProperties {
         }
         public void setSheetRange(String sheetRange) {
             this.sheetRange = sheetRange;
+        }
+        public int getLimit() {
+            return limit;
+        }
+        public void setLimit(int limit) {
+            this.limit = limit;
         }
     }
 

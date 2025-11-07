@@ -10,9 +10,11 @@ app:
       - page-id: ${FB_PAGE_ID:}
         access-token: ""
         sheet-range: "Page1!A:J"
+        limit: 100
       - page-id: ${FB_PAGE_ID_2:}
         access-token: ""
         sheet-range: "Page2!A:J"
+        limit: 50
 
 google:
   sheetId: ${GOOGLE_SHEET_ID:}
