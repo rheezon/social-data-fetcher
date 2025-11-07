@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: demo
+
+app:
+  fb:
+    api-version: "v21.0"
+    # How often (in seconds) the scheduler runs to check for new comments
+    fetch-interval-seconds: ${FB_FETCH_INTERVAL:60}
+    # List of Facebook pages to monitor
+    pages:
+      - page-id: ${FB_PAGE_ID:} # Put Page ID 1 here
+        access-token: ""        # Put Access Token 1 here
+        sheet-range: "Page1!A:J" # Sheet name and columns for Page 1
+      # Add more pages like this if needed:
+      #- page-id: ${FB_PAGE_ID_2:}
+      #  access-token: ""
+      #  sheet-range: "Page2!A:J"
+
+# Google Sheets Configuration
+google:
+  # The ID of your Google Sheet (from the URL)
+  sheetId: ${GOOGLE_SHEET_ID:}
+  # Default range (used if a page doesn't specify its own sheet-range)
+  range: ${GOOGLE_SHEET_RANGE:Sheet1!A:J}

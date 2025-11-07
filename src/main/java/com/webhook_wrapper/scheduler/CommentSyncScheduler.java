@@ -46,7 +46,7 @@ public class CommentSyncScheduler {
         long lastFetchTimestamp = timestampTracker.getLastFetchTimestamp();
         System.out.println("Last fetch timestamp: " + lastFetchTimestamp);
 
-        Map<String, Object> response = fbClient.fetchPostsAndComments(page.getPageId(), page.getAccessToken(), null);
+        Map<String, Object> response = fbClient.fetchPostsAndComments(page.getPageId(), page.getAccessToken(), lastFetchTimestamp);
         // System.out.println("Response: " + response);
         List<Map<String, Object>> posts = (List<Map<String, Object>>) response.get("data");
 

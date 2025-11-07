@@ -63,6 +63,8 @@ public class FacebookClient {
             List<?> posts = (List<?>) dataObj;
             System.out.println("Fetched " + posts.size() + " posts from Facebook API");
             
+            long since = (sinceTimestamp != null && sinceTimestamp > 0) ? sinceTimestamp : 0;
+            
             for (Object postObj : posts) {
                 if (!(postObj instanceof Map)) continue;
                 @SuppressWarnings("unchecked")
@@ -70,13 +72,11 @@ public class FacebookClient {
                 String postId = (String) post.get("id");
                 if (postId == null) continue;
 
-                List<Map<String, Object>> comments = fetchCommentsForPost(postId, accessToken);
+                List<Map<String, Object>> comments = fetchCommentsForPost(postId, accessToken, since);
                 
                 Map<String, Object> commentsWrapper = new HashMap<>();
                 commentsWrapper.put("data", comments);
                 post.put("comments", commentsWrapper);
-                
-                System.out.println("Fetched " + comments.size() + " comments for post " + postId);
             }
         }
 
@@ -115,16 +115,16 @@ public class FacebookClient {
     /**
      * Step 2: Fetch comments for a specific post (this method will be called n times)
      */
-    private List<Map<String, Object>> fetchCommentsForPost(String postId) {
-        AppProperties.Page firstPage = appProperties.getFb().getPages().get(0);
-        return fetchCommentsForPost(postId, firstPage.getAccessToken());
-    }
-    
-    private List<Map<String, Object>> fetchCommentsForPost(String postId, String accessToken) {
+    private List<Map<String, Object>> fetchCommentsForPost(String postId, String accessToken, long sinceTimestamp) {
         String urlString = "https://graph.facebook.com/" + appProperties.getFb().getApiVersion() + "/" + 
                           postId + "/comments" +
-                          "?fields=id,message,from,created_time" +
-                          "&access_token=" + accessToken;
+                          "?fields=id,message,from,created_time";
+        
+        if (sinceTimestamp > 0) {
+            urlString += "&since=" + sinceTimestamp;
+        }
+        
+        urlString += "&limit=100&access_token=" + accessToken;
 
         try {
             URI commentsUri = URI.create(urlString);
@@ -142,6 +142,7 @@ public class FacebookClient {
             if (data instanceof List<?>) {
                 @SuppressWarnings("unchecked")
                 List<Map<String, Object>> commentsList = (List<Map<String, Object>>) data;
+                System.out.println("Fetched " + commentsList.size() + " comments for post " + postId);
                 return commentsList;
             }
         } catch (Exception e) {
